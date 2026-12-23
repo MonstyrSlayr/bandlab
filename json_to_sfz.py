@@ -16,6 +16,9 @@ def json_to_sfz(json_path, output_dir="output", sfz_name="instrument.sfz"):
     instrument_name = data.get("name", "BandLabInstrument")
     samples = data.get("samples", [])
 
+    if len(samples) == 0:
+        return False
+
     # Prepare directories
     output_dir = Path(output_dir)
     samples_dir = output_dir / "samples"
@@ -162,6 +165,8 @@ def json_to_sfz(json_path, output_dir="output", sfz_name="instrument.sfz"):
         f.write("\n".join(sfz_lines))
 
     print(f"\nSFZ generated: {sfz_path}")
+
+    return True
 
 if __name__ == "__main__":
     # Example usage:
